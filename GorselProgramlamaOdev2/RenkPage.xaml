@@ -1,0 +1,50 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev2.RenkPage"
+             Title="Renk Seçici">
+
+    <VerticalStackLayout Padding="20,28"
+                     Spacing="16"
+                     WidthRequest="400"
+                     HorizontalOptions="Center">
+
+        <!-- Her renk kanalı 0–255 arasında seçilir ve değeri sağda gösterilir. -->
+        <Label x:Name="KirmiziBaslikLabel" Text="Kırmızı (R)" />
+        <Grid ColumnDefinitions="*,40" ColumnSpacing="12">
+            <Slider x:Name="KirmiziSlider" Minimum="0" Maximum="255" />
+            <Label x:Name="KirmiziLabel" Grid.Column="1"
+               Text="0" VerticalOptions="Center" />
+        </Grid>
+
+        <Label x:Name="YesilBaslikLabel" Text="Yeşil (G)"  />
+        <Grid ColumnDefinitions="*,40" ColumnSpacing="12">
+            <Slider x:Name="YesilSlider" Minimum="0" Maximum="255" />
+            <Label x:Name="YesilLabel" Grid.Column="1"
+               Text="0" VerticalOptions="Center" />
+        </Grid>
+
+        <Label x:Name="MaviBaslikLabel" Text="Mavi (B)" />
+        <Grid ColumnDefinitions="*,40" ColumnSpacing="12">
+            <Slider x:Name="MaviSlider" Minimum="0" Maximum="255" />
+            <Label x:Name="MaviLabel" Grid.Column="1"
+               Text="0" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Seçilen renk #RRGGBB biçiminde burada gösterilir. -->
+        <Label x:Name="RenkKoduLabel"
+           Text="#000000"
+           FontSize="22"
+           FontAttributes="Bold"
+           HorizontalOptions="Center" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Text="Kopyala"
+            Clicked="KopyalaButton_Clicked" />
+
+            <Button Grid.Column="1"
+            Text="Rastgele Renk"
+            Clicked="RastgeleRenkButton_Clicked" />
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>

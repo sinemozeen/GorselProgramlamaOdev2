@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev2.MainPage">
+    
+    <!-- Ekran küçük olduğunda içeriğin kaydırılmasını sağlar-->
+    <ScrollView>
+        
+        <!-- Fotoğrafı ve öğrenci bilgilerini alt alta, ortalı yerleştirir -->
+        <VerticalStackLayout Padding="24"
+                     Spacing="16"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center">
+
+            <Image Source="profil.jpeg"
+              WidthRequest="160"
+              HeightRequest="160"
+              Aspect="AspectFit" />
+
+            <Label Text="Sinem Özen"
+              FontSize="26"
+              FontAttributes="Bold"
+              HorizontalOptions="Center" />
+
+            <Label Text="Bartın Üniversitesi&#10;Bilgisayar Mühendisliği"
+              FontSize="18"
+              HorizontalOptions="Center"
+              HorizontalTextAlignment="Center" />
+
+            <Label Text="ÖDEV-2"
+              FontSize="22"
+              FontAttributes="Bold"
+              HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,36 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev2.VkiPage"
+             Title="VKİ Hesaplama">
+    
+    <VerticalStackLayout Padding="20,28"
+                     Spacing="16"
+                     WidthRequest="400"
+                     HorizontalOptions="Center">
+
+        <!-- Kilo kaydırıcısı solda, seçilen değer sağda gösterilir. -->
+        <Label Text="Kilo (kg)" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Slider x:Name="KiloSlider" Minimum="20" Maximum="250" Value="70" />
+            <Label x:Name="KiloLabel" Grid.Column="1"
+               Text="70 kg" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Boy santimetre cinsinden seçilir ve değer kaydırıcının yanında gösterilir. -->
+        <Label Text="Boy (cm)" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Slider x:Name="BoySlider" Minimum="100" Maximum="230" Value="170" />
+            <Label x:Name="BoyLabel" Grid.Column="1"
+               Text="170 cm" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Hesaplanan VKİ ve alt satırdaki kategori bu etikette gösterilir. -->
+        <Label x:Name="VkiSonucLabel"
+           Text="VKİ"
+           FontSize="22"
+           FontAttributes="Bold"
+           HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+    
+</ContentPage>

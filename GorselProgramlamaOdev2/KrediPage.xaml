@@ -1,0 +1,58 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev2.KrediPage"
+             Title="Kredi Hesaplama">
+    <VerticalStackLayout Padding="20,28"
+                     Spacing="16"
+                     MaximumWidthRequest="400"
+                     HorizontalOptions="Center">
+
+        <!-- Kullanıcı açılır listeden kredi türünü seçer. -->
+        <Label Text="Kredi Türü" />
+
+        <Picker x:Name="KrediTuruPicker" Title="Kredi türü seçin">
+            <Picker.Items>
+                <x:String>İhtiyaç Kredisi</x:String>
+                <x:String>Taşıt Kredisi</x:String>
+                <x:String>Konut Kredisi</x:String>
+            </Picker.Items>
+        </Picker>
+
+
+        <!-- Giriş kutularında örnek değerler gösterilir. -->
+        <Label Text="Kredi Tutarı (TL)" />
+        <Entry x:Name="KrediTutariEntry"
+               Placeholder="Örn. 50000"
+               Keyboard="Numeric" />
+
+        <Label Text="Yıllık Faiz Oranı (%)" />
+        <Entry x:Name="FaizOraniEntry"
+               Placeholder="Örn. 24,5"
+               Keyboard="Numeric" />
+
+        <Label Text="Vade (Ay)" />
+
+        <!-- Vade değiştiğinde Slider'ın yanındaki ay etiketi güncellenir. -->
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Slider x:Name="VadeSlider"
+                    Minimum="1"
+                    Maximum="120"
+                    Value="12"
+                    ValueChanged="VadeSlider_ValueChanged" />
+
+            <Label x:Name="VadeLabel"
+                   Grid.Column="1"
+                   Text="12 ay"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Butona basılınca C# tarafındaki hesaplama metodu çalışır. -->
+        <Button Text="Hesapla"
+        Clicked="HesaplaButton_Clicked" />
+
+        <!-- Hesap sonucu veya giriş uyarısı burada gösterilir. -->
+        <Label x:Name="SonucLabel"
+       FontSize="18" />
+
+    </VerticalStackLayout>
+</ContentPage>
